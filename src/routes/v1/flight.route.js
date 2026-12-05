@@ -31,5 +31,16 @@ router.get('/', FlightController.getAllFlights);
 
 router.get('/:id', FlightController.getFlight);
 
+/**
+ * api : /api/v1/flights/:id/seats
+ * method : PATCH
+ * access : PUBLIC
+ * description : update the remaining seats of a flight by id
+ */
+
+router.patch('/:id/seats', FlightMiddleware.validateUpdateSeatsRequest, FlightController.updateSeats);
+
+
+
 
 module.exports = router;

@@ -86,8 +86,40 @@ async function getFlight(req, res) {
     }
 }
 
+/**
+ * PATCH : /flights/:id
+ * req-params : { id : 1 }
+ * req-body : { seats : 2, decrease : true }
+ */
+
+async function updateSeats( req ,res ){
+
+    try{
+
+        const response = await FlightService.updateSeats({
+            flightId : req.params.id,
+            seats : req.body.seats,
+            decrease : req.body.decrease
+        });
+        successResponse.data = response;
+        return res
+                .status(StatusCodes.OK)
+                .json( successResponse );
+
+    }catch(error){
+
+        errorResponse.error = error;
+        return res
+                .status(error.statusCode)
+                .json( errorResponse );
+    
+    };
+
+}
+
 module.exports = {
     createFlight,
     getAllFlights,
     getFlight,
+    updateSeats
 }

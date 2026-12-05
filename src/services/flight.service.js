@@ -120,8 +120,26 @@ async function getFlight(id) {
     
 } 
 
+// To update the remaining seats of a flight object in the database
+
+async function updateSeats(data){
+
+    try{
+
+        const response = await flightRepository.updateRemaingSeats(data.flightId , data.seats , data.decrease);
+        return response ;
+
+    }catch(error){
+
+        console.log(error);
+        throw new AppError('Cannot update the remaining seats', StatusCodes.INTERNAL_SERVER_ERROR);
+    }
+
+}
+
 module.exports = {
     createFlight,
     getAllFlights,
     getFlight,
+    updateSeats
 }
